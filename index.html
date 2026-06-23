@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéDex — Enciclopédia Pokémon PT</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">
+        <img src="favicon.svg" alt="" class="logo-icon" width="36" height="36">
+        PokéDex <span class="logo-sub">— Enciclopédia Pokémon</span>
+      </h1>
+      <nav>
+        <a href="#/" class="nav-link active" data-page="home">Início</a>
+        <a href="#/pokedex" class="nav-link" data-page="pokedex">PokéDex</a>
+        <a href="#/lendas" class="nav-link" data-page="lendas">Lendas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="page-home" class="page">
+      <div class="hero">
+        <div class="hero-content">
+          <h2>Bem-vindo, Treinador!</h2>
+          <p>Explore o mundo Pokémon com a PokéDex em português.</p>
+          <p>Todos os 151 Pokémon da região de Kanto, com histórias fascinantes e estatísticas!</p>
+          <a href="#/pokedex" class="btn-hero">📖 Ver PokéDex</a>
+          <a href="#/lendas" class="btn-hero btn-hero-secondary">📜 Ler Lendas</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" id="hero-pokemon">
+        </div>
+      </div>
+      <div class="featured-section">
+        <h3>⚡ Pokémon em Destaque</h3>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+    <section id="page-pokedex" class="page">
+      <div class="pokedex-header">
+        <h2>📋 PokéDex — Kanto <span class="count-badge">151</span></h2>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Pesquisar Pokémon por nome ou número..." autocomplete="off">
+        </div>
+        <div class="type-filters" id="type-filters">
+          <button class="type-filter active" data-type="all">Todos</button>
+        </div>
+      </div>
+      <div class="pokemon-grid" id="pokemon-grid">
+        <div class="loading">A carregar Pokémon...</div>
+      </div>
+    </section>
+    <section id="page-detail" class="page">
+      <button class="btn-back" onclick="router.go('/pokedex')">← Voltar</button>
+      <div id="pokemon-detail"></div>
+    </section>
+    <section id="page-lendas" class="page">
+      <h2>📜 Lendas Pokémon</h2>
+      <p class="lendas-intro">Descobre as histórias fascinantes dos 151 Pokémon de Kanto — cada um tem uma lenda passada de geração em geração.</p>
+      <div class="lendas-grid" id="lendas-grid"></div>
+    </section>
+  </main>
+  <footer>
+    <p>PokéDex PT — Criada pela <strong>Trycca 🐉</strong> | Dados via <a href="https://pokeapi.co/" target="_blank">PokéAPI</a></p>
+    <p>Feito com ❤️ para Edmilson</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
